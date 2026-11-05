@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-05",
+  "platform": "Windows x64",
+  "python": "3.13.2",
+  "unicorn": "2.1.4",
+  "compiler": "clang version 19.1.5",
+  "features": [
+    "card-wav"
+  ],
+  "output_identity": "04.23.w0",
+  "official_input_sha256": "d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96",
+  "output_bytes": 99099685,
+  "output_sha256": "ac82342b4fc8762cba87e7343f089c5c8c1073fc4f1ed501ddefb76b26bb7d99",
+  "payload_sha256": "65253e660e4232cbe08190726aae450e42fc4145cb52ee86bbff7502c61c5023",
+  "checks": {
+    "build": "PASS",
+    "full_original_byte_audit": "PASS",
+    "package_roundtrip": "PASS",
+    "independent_source_reconstruction": "PASS",
+    "bounded_arm_integration": 27,
+    "staged_io_regressions": 13,
+    "host_and_release_tests": 9,
+    "source_release_manifest": "PASS: 35 hash-listed text files"
+  },
+  "full_QEMU": false,
+  "hardware": false
+}

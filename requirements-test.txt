@@ -1,0 +1,2 @@
+# Optional ARM integration test runner. Building uses Python standard library only.
+unicorn==2.1.4

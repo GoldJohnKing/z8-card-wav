@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-05",
+  "source": "local NikonFirmwarePatch-v0.3.0-r1 workspace, 04.23 card WAV implementation",
+  "upstream_public_repository": "https://github.com/PIPA12344/NikonFirmwarePatch-04.18",
+  "original_port_files_sha256": {
+    "builder.py": "8eefe8dc024845c3512d7d8e353126ec6a942758d1c4a1d4d8add2da45c7498e",
+    "build_port.py": "bf5430787dc75f36198e4a9013f996ef732da6ca40b2e3431d2eb22f7556079c"
+  },
+  "files": {
+    "z8cardwav/builder.py": {
+      "original_sha256": "8eefe8dc024845c3512d7d8e353126ec6a942758d1c4a1d4d8add2da45c7498e",
+      "standalone_path": "z8cardwav/builder.py",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/stack.py": {
+      "original_sha256": "be385f468fd1f105e5e54e8771a4d45ffff808ddd4f3900ba5f231ce4037591d",
+      "standalone_path": "z8cardwav/stack.py",
+      "modified_during_extraction": true
+    },
+    "z8cardwav/verify_integration.py": {
+      "original_sha256": "723d0a4e8dfc869a5014dc036d6d79c3e1032a920cab08e06f1d5eecbe91bf92",
+      "standalone_path": "z8cardwav/verify_integration.py",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/verify_staged.py": {
+      "original_sha256": "19d084ee957f01acf7d33ee2f17dd5879b17465455d345acb785e9ecb1a78d52",
+      "standalone_path": "z8cardwav/verify_staged.py",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/__init__.py": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "standalone_path": "z8cardwav/__init__.py",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/LICENSE": {
+      "original_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "standalone_path": "z8cardwav/LICENSE",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/NOTICE": {
+      "original_sha256": "e403a56c6c93aded7fa5acf2bf94a1cf7a1d3e95a630a23ca939350c5d498130",
+      "standalone_path": "z8cardwav/NOTICE",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/source-provenance.json": {
+      "original_sha256": "f2d123c6dcce9060934afaba899f05e790ac56986dc4269dccdb9cef48082712",
+      "standalone_path": "z8cardwav/source-provenance.json",
+      "modified_during_extraction": true
+    },
+    "z8cardwav/firmware/adapter.c": {
+      "original_sha256": "737e4f34cff9ff3f645bdce8e8b4c5750a320a83d7407ffedb8df8b39da309e4",
+      "standalone_path": "z8cardwav/firmware/adapter.c",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/firmware/mark2_import.c": {
+      "original_sha256": "335531920a498b57484652c3365df3e44b522c7e9b4c10ef6f097a6575a8dba1",
+      "standalone_path": "z8cardwav/firmware/mark2_import.c",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/firmware/mark2_import.h": {
+      "original_sha256": "17c00dba2836b61ba9eb9d1ec58668d25b38c59e64bfc1c2e9cd12fcc0aa612e",
+      "standalone_path": "z8cardwav/firmware/mark2_import.h",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/firmware/mark2_native_file.c": {
+      "original_sha256": "58ac8be30a14441bf0d18dc925e75ed1131e1f330b496ce1de4d25c287255497",
+      "standalone_path": "z8cardwav/firmware/mark2_native_file.c",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/firmware/picker.c": {
+      "original_sha256": "0d99bd26f034997ebd59d6d7c0c13eb28794cfda1bf227f47dfb14d1e14031bc",
+      "standalone_path": "z8cardwav/firmware/picker.c",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/firmware/profile.c": {
+      "original_sha256": "ff3d503c5fa860f10e890b7705449bcf9cc1f26f23e395a52b24ee24d8ba9cc2",
+      "standalone_path": "z8cardwav/firmware/profile.c",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/firmware/profile.h": {
+      "original_sha256": "94ff7ad9617e1505fc74cf9e9d988947b71a51e8f368e01e72a681c880bcfb63",
+      "standalone_path": "z8cardwav/firmware/profile.h",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/firmware/profile_native.c": {
+      "original_sha256": "362b44387ecb86d3f31cd092d61b64c83c58fb0c341ebffe2e181376ea405a82",
+      "standalone_path": "z8cardwav/firmware/profile_native.c",
+      "modified_during_extraction": false
+    },
+    "z8cardwav/firmware/runtime.c": {
+      "original_sha256": "38a49a22201ed5a2e2b78f6963a76a2aa1075521acb1a780886e7b4aeaf5fa77",
+      "standalone_path": "z8cardwav/firmware/runtime.c",
+      "modified_during_extraction": false
+    },
+    "z8prores/package.py": {
+      "original_sha256": "2f24ea0214ca7e8bae044f91a4ba2980bc4e6471bb47b75d5afe1bdfcc42cd29",
+      "standalone_path": "z8cardwav/envelope.py",
+      "modified_during_extraction": true
+    }
+  },
+  "note": "Copied upstream and firmware bytes are preserved, including line endings. .gitattributes disables text normalization to keep pinned hashes valid across platforms."
+}
