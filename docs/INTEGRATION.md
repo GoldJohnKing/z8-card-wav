@@ -21,7 +21,7 @@ verify('Z_8_0311.bin', 'build/wav-only/Z_8_0423.bin', llvm='/path/to/llvm/bin')
 
 本独立 CLI 不开放任意基底参数。它仅在原厂 EG 上修改三处版本字段及 CRC，然后调用低层 builder；其后的独立审计比较全部原始字节，确保除版本字段和声明的 WAV 补丁窗口外保持一致。追加区包含现场复制的菜单资源、自编译代码及尾部版本。外层 pack/unpack 验证目录、长度、SHA1、CRC 以及另外四个模块逐字节不变。
 
-stack.stack(stock_eg, base_eg, llvm=..., keep=...) 保留整合接口，版本取自基底固定尾部。独立 CLI 的默认 04.23.w0 会启用 M2_CONFIRM_IMPORT、M2_CONFIRM_RETRY、M2_STAGED_CONFIRM。低层调用者须显式保证使用 04.23 或以后身份；历史身份仍保留旧行为以兼容已有工程。
+stack.stack(stock_eg, base_eg, llvm=..., keep=...) 保留整合接口，版本取自基底固定尾部。CLI 和低层 builder 均始终启用 M2_CONFIRM_IMPORT、M2_CONFIRM_RETRY、M2_STAGED_CONFIRM，不根据输出版本号切换功能。输出身份由集成者决定，CLI 接受 00.00–99.99，不要求高于输入；例如 --version 03.11 --tag w0。原厂 C3.11 输入校验识别的是已适配的布局，与输出版本命名相互独立。
 
 ## 构建中间产物
 

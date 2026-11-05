@@ -94,15 +94,11 @@ def build(module,output,base_module=None,llvm=None,tail=b'Ver.04.12.p0\0'):
     (O/'layout.ld').write_text('continue_notice_sync_end = 0x40e35424; continue_notice_async_end = 0x40e35594; native_text_continue = 0x4032e134; continue_composite = 0x40f9cfa8; continue_cxx_stop = 0x40f9d010; continue_api = 0x40e31340; continue_pcm = 0x40d23c50; continue_flags = 0x40f9c5d0; continue_terminal = 0x40f9cda4; continue_fast_timer = 0x40f9cc68; SECTIONS { . = 0x44f6c000; .text : { *(.text*) } .rodata : { *(.rodata*) } /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) } }\n')
     flags=['-O2','-Wall','-Wextra','-Werror','-ffreestanding','-fno-builtin','-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-mgeneral-regs-only','-mstrict-align','-fno-pic','-march=armv8-a','-mno-outline-atomics']
 
-    # Keep 04.18--04.20 byte reproducible; enable confirmation from 04.21.
-    identity=re.fullmatch(rb'Ver\.(\d{2})\.(\d{2})[^\x00]*\x00+',tail)
-    if identity is None: raise ValueError('Invalid card WAV version identity')
-    confirmed_import=tuple(map(int,identity.groups()))>=(4,21)
-    if confirmed_import: flags.append('-DM2_CONFIRM_IMPORT=1')
-    confirmation_retry=tuple(map(int,identity.groups()))>=(4,22)
-    if confirmation_retry: flags.append('-DM2_CONFIRM_RETRY=1')
-    staged_confirmation=tuple(map(int,identity.groups()))>=(4,23)
-    if staged_confirmation: flags.append('-DM2_STAGED_CONFIRM=1')
+    # Output identity is caller-controlled metadata, never a feature selector.
+    if re.fullmatch(rb'Ver\.[0-9]{2}\.[0-9]{2}[^\x00]*\x00+',tail) is None:
+     raise ValueError('Invalid card WAV version identity')
+    confirmed_import=confirmation_retry=staged_confirmation=True
+    flags.extend(['-DM2_CONFIRM_IMPORT=1','-DM2_CONFIRM_RETRY=1','-DM2_STAGED_CONFIRM=1'])
 
     for unit in ['picker','mark2_import','mark2_native_file','profile','profile_native','runtime']:run(['aarch64-linux-gnu-gcc',*flags,'-c',unit+'.c','-o',unit+'.o'])
     run(['aarch64-linux-gnu-gcc',*flags,'-c','adapter.c','-o','adapter.o']);run(['aarch64-linux-gnu-gcc','-c','hooks.S','-o','hooks.o']);run(['aarch64-linux-gnu-ld','--build-id=none','-T','layout.ld','adapter.o','hooks.o','picker.o','mark2_import.o','mark2_native_file.o','profile.o','profile_native.o','runtime.o','-o','adapter.elf']);assert not run(['aarch64-linux-gnu-nm','-u','adapter.elf']).strip()

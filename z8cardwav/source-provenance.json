@@ -50,10 +50,10 @@
     }
   },
   "port_files_sha256": {
-    "builder.py": "8eefe8dc024845c3512d7d8e353126ec6a942758d1c4a1d4d8add2da45c7498e",
+    "builder.py": "a6e0d3eb06593850e9972c564bf5694b0f0eec2f34a8ff395ba91f8459f795c3",
     "stack.py": "ef50166ca09498de07a7fd8452e945143e7ff2c6c0849d9e1647b149709bf989",
     "envelope.py": "254a1bd7b2af146e0c63360ed182ed5f00573cced9c1230d4393cb47498e4c14",
-    "cli.py": "9d96a39d3ebf5eb9c54f5d25b3c3c71a3e8ccab3c4a9714b8bfbc3a7b4f3e16b",
+    "cli.py": "1895abcadfe9059dab356388d38a1e3e5e9f495be3f6d6cb14072095dbeac0c0",
     "__main__.py": "094ed95e4162f662010d38cfb1102c776c3709c13654d9b3101a855aff5f5e12",
     "verify_integration.py": "723d0a4e8dfc869a5014dc036d6d79c3e1032a920cab08e06f1d5eecbe91bf92",
     "verify_staged.py": "19d084ee957f01acf7d33ee2f17dd5879b17465455d345acb785e9ecb1a78d52"
@@ -62,5 +62,11 @@
     "date": "2026-11-05",
     "original_hashes": "../docs/extraction-provenance.json",
     "note": "Firmware sources are unchanged; standalone envelope/CLI and portable stack import added. Obsolete build_port.py entry removed; original metadata retained in extraction record."
-  }
+  },
+  "standalone_updates": [
+    {
+      "version": "0.1.1",
+      "change": "Output firmware identity no longer gates confirmation, retry or staged IO; all three are always enabled."
+    }
+  ]
 }

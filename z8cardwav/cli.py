@@ -17,7 +17,7 @@ from .stack import pack, unpack
 
 VERSION_AT = 0x14EAA90
 CODE_VERSION_AT = 0xEB29FC
-TOOL_VERSION = '0.1.0'
+TOOL_VERSION = '0.1.1'
 TOOLS = ('clang', 'ld.lld', 'llvm-nm', 'llvm-objcopy', 'llvm-objdump')
 
 
@@ -27,7 +27,6 @@ def digest(data):
 
 def identity(version, tag):
     require(re.fullmatch(r'[0-9]{2}\.[0-9]{2}', version), 'Version must be NN.NN')
-    require(tuple(map(int, version.split('.'))) >= (4, 23), 'Use version 04.23 or later for staged import')
     require(re.fullmatch(r'[a-z][0-9]', tag), 'Tag must be a lowercase letter and digit')
     return f'{version}.{tag}'.encode('ascii')
 

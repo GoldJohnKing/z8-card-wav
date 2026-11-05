@@ -23,5 +23,33 @@
     "source_release_manifest": "PASS: 35 hash-listed text files"
   },
   "full_QEMU": false,
-  "hardware": false
+  "hardware": false,
+  "output_version_decoupling": {
+    "tool_version": "0.1.1",
+    "minimum_output_version": null,
+    "must_increase_output_version": false,
+    "accepted_format": "NN.NN",
+    "tested_builds": [
+      {
+        "version": "00.00",
+        "sha256": "d241c3b3fd3aa48a55d53fae0426f74639d943017f7c3d29e2f76df01985f4d3",
+        "confirmed_import": true,
+        "confirmation_retry": true,
+        "staged_confirmation": true
+      },
+      {
+        "version": "99.99",
+        "sha256": "7efaa344dcfb05b82916562725acc7915f6762cf9a9eff475ada9d41f701b2d5",
+        "confirmed_import": true,
+        "confirmation_retry": true,
+        "staged_confirmation": true
+      }
+    ],
+    "adapter_sha256": "21cb18a544f2874a45154f0ce8cd8e987f7fe0a2fb4f2a77a6166d3f4ff183ad",
+    "adapter_identical_to_original_0423": true,
+    "independent_source_reconstruction_0000": "PASS",
+    "bounded_arm_integration_0000": 27,
+    "host_and_release_tests": 9,
+    "staged_io_regressions_0000": 13
+  }
 }

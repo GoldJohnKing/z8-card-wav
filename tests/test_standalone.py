@@ -16,11 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class GuardTests(unittest.TestCase):
-    def test_old_identity_cannot_disable_staged_import(self):
-        for version in ('03.11', '04.18', '04.21', '04.22', '../04.23', '４.２３'):
+    def test_output_version_is_caller_controlled(self):
+        for version in ('00.00', '01.00', '03.11', '04.18', '04.21', '04.22', '04.23', '99.99'):
+            with self.subTest(version=version):
+                self.assertEqual(identity(version, 'w0'), (version + '.w0').encode('ascii'))
+        for version in ('../04.23', '４.２３', '4.23', '04.230', '04.23\0'):
             with self.subTest(version=version), self.assertRaises(ValueError):
                 identity(version, 'w0')
-        self.assertEqual(identity('04.23', 'w0'), b'04.23.w0')
 
     def test_unknown_firmware_does_not_create_output(self):
         with tempfile.TemporaryDirectory() as tmp:
