@@ -17,6 +17,11 @@
 #define SLOTS 64u
 #define NATIVE_U8(a) (*(volatile uint8_t *)(uintptr_t)(a))
 #define NATIVE_U32(a) (*(volatile uint32_t *)(uintptr_t)(a))
+/* Loop-burst (CH / Cxx) repeat kinds, one per shutter-sound type A-E.
+ * The native dispatcher 0x40F9CE60 gates this exact set with the bit mask
+ * 0x2222040 (movz #0x2040 / movk #0x222 at 0x40F9CEAC); kinds 13/17/21/25
+ * are the 40 ms terminal segments of types B/C/D/E. */
+#define CXX_REPEAT(k) ((k)==6u||(k)==13u||(k)==17u||(k)==21u||(k)==25u)
 /* Custom PCM is published only after native card read, RIFF validation and close. */
 typedef void (*notice_fn)(uint32_t,const void *);
 extern const notice_fn callback_slots[SLOTS];
@@ -79,11 +84,11 @@ void m2_notice_retired(void){
 uint32_t m2_api(uint64_t *args) {
  struct state *p=P;uint64_t caller=args[8];
  if(args[3]==0x40f9d194u && !p->selected)m2_restore_for_audio();
- if(p->selected && !p->used && !p->cxx_enabled && ((caller==0x40e314a8u && args[0]==6)||(caller==0x40e31514u && args[0]==0)))p->cxx_pending=1;
+ if(p->selected && !p->used && !p->cxx_enabled && ((caller==0x40e314a8u && CXX_REPEAT(args[0]))||(caller==0x40e31514u && args[0]==0)))p->cxx_pending=1;
 
  if(args[3]!=0x40f9d194u || !p->selected || !p->pcm || !p->pcm_bytes)return 0;
  uint32_t bootstrap=p->cxx_pending && args[1]==0 &&
-  ((caller==0x40e314a8u && args[0]==6) || (caller==0x40e31514u && args[0]==0));
+  ((caller==0x40e314a8u && CXX_REPEAT(args[0])) || (caller==0x40e31514u && args[0]==0));
  if(bootstrap && NATIVE_U8(0xa03bc7009ULL)>1) {
   p->cxx_bad_native++;p->cxx_pending=0;return 0;
  }
@@ -172,10 +177,13 @@ void m2_composite(void) {
  p->route=0;p->cxx_pending=p->selected;p->cxx_enabled=0;p->cxx_epoch++;
  p->last_metadata=0;p->last_sequence=0;
 }
-void m2_cxx_stop(void) {
+void m2_seq_end(void) {
  struct state *p=P;
  if(p->cxx_enabled && !p->cxx_release){p->cxx_release=1;p->cxx_stops++;}
- /* The displaced original 40FA0198 body owns the stop and ending state. */
+ /* Runs at 0x40F9D06C: the capture-teardown routines (0x40F746F8/0x40F78294)
+  * clear the burst-sequence flag 0xA03BC7014 here and nowhere else. The
+  * frame-level stop at 0x40F9D00C is NOT the sequence end - it also fires
+  * mid-burst in H20 - so it must not release the tail. */
 }
 static void cxx_tail_request(void){
  struct { uint32_t control0,control1;uint64_t control2,timestamp; } request={192,1536,1,0};

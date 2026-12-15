@@ -74,7 +74,7 @@ def build(module,output,base_module=None,llvm=None,tail=b'Ver.04.12.p0\0'):
      assert struct.unpack_from('<I',orig,pc-BASE)[0]==word
      asm += [f'.global hook_{name}',f'hook_{name}:','stp x0,x30,[sp,#-16]!',*(['mov x0,x30']if name=='terminal'else []),f'bl {func}','mov w9,w0','ldp x0,x30,[sp],#16','cbnz w9,1f',f'.inst {word}',f'b continue_{name}','1: ret']
 
-    for name,func,pc in [('composite','m2_composite',0x40f9cfa4),('cxx_stop','m2_cxx_stop',0x40f9d00c)]:
+    for name,func,pc in [('composite','m2_composite',0x40f9cfa4),('seq_end','m2_seq_end',0x40f9d06c)]:
      word=struct.unpack_from('<I',orig,pc-BASE)[0]
      asm += [f'.global hook_{name}',f'hook_{name}:','sub sp,sp,#80','stp x0,x1,[sp]','stp x2,x3,[sp,#16]','stp x4,x5,[sp,#32]','stp x6,x7,[sp,#48]','str x30,[sp,#64]',f'bl {func}','ldp x0,x1,[sp]','ldp x2,x3,[sp,#16]','ldp x4,x5,[sp,#32]','ldp x6,x7,[sp,#48]','ldr x30,[sp,#64]','add sp,sp,#80',f'.inst {word}',f'b continue_{name}']
     asm+=['api_rejected:','ldr x30,[sp,#64]','add sp,sp,#96','mov w0,wzr','ret',
@@ -91,7 +91,7 @@ def build(module,output,base_module=None,llvm=None,tail=b'Ver.04.12.p0\0'):
      'cmp w1,#0xc54','b.lo 3f','cmp w1,#0xc69','b.lo mark2_picker_label','3:',
      f'.inst {label_word}','b native_text_continue']
     (O/'hooks.S').write_text('\n'.join(asm)+'\n')
-    (O/'layout.ld').write_text('continue_notice_sync_end = 0x40e35424; continue_notice_async_end = 0x40e35594; native_text_continue = 0x4032e134; continue_composite = 0x40f9cfa8; continue_cxx_stop = 0x40f9d010; continue_api = 0x40e31340; continue_pcm = 0x40d23c50; continue_flags = 0x40f9c5d0; continue_terminal = 0x40f9cda4; continue_fast_timer = 0x40f9cc68; SECTIONS { . = 0x44f6c000; .text : { *(.text*) } .rodata : { *(.rodata*) } /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) } }\n')
+    (O/'layout.ld').write_text('continue_notice_sync_end = 0x40e35424; continue_notice_async_end = 0x40e35594; native_text_continue = 0x4032e134; continue_composite = 0x40f9cfa8; continue_seq_end = 0x40f9d070; continue_api = 0x40e31340; continue_pcm = 0x40d23c50; continue_flags = 0x40f9c5d0; continue_terminal = 0x40f9cda4; continue_fast_timer = 0x40f9cc68; SECTIONS { . = 0x44f6c000; .text : { *(.text*) } .rodata : { *(.rodata*) } /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) } }\n')
     flags=['-O2','-Wall','-Wextra','-Werror','-ffreestanding','-fno-builtin','-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-mgeneral-regs-only','-mstrict-align','-fno-pic','-march=armv8-a','-mno-outline-atomics']
 
     # Output identity is caller-controlled metadata, never a feature selector.
@@ -111,7 +111,7 @@ def build(module,output,base_module=None,llvm=None,tail=b'Ver.04.12.p0\0'):
     b.extend(bytes(ENTRY-BASE-len(b)));b.extend(code)
     call2=struct.unpack_from('<I',orig,0x40e314a4-BASE)[0];assert call2&0xfc000000==0x94000000
     for pc,name in [(0x40e3133c,'api'),(0x40d23c4c,'pcm'),(0x40f9c5cc,'flags'),(0x40f9cda0,'terminal'),(0x40f9cc64,'fast_timer')]:patch(pc,branch(pc,syms['hook_'+name]),name+' native adapter, original displaced instruction replayed')
-    for pc,name in [(0x40f9cfa4,'composite'),(0x40f9d00c,'cxx_stop')]:patch(pc,branch(pc,syms['hook_'+name]),'Composite-route bounded frame audio '+name+'; original entry instruction replayed')
+    for pc,name in [(0x40f9cfa4,'composite'),(0x40f9d06c,'seq_end')]:patch(pc,branch(pc,syms['hook_'+name]),'Composite-route bounded frame audio '+name+'; original entry instruction replayed')
     for pc,name in [(0x40e35420,'notice_sync_end'),(0x40e35590,'notice_async_end')]:patch(pc,branch(pc,syms['hook_'+name]),'Retire callback registration after original final notice and pending outputs clear; no PCM free')
     # Original current-frame call is left unchanged; no late frame audio retrigger.
     assert orig[off(0xa02aab050):off(0xa02aab050)+32]==struct.pack('<IIQQQ',1,15,0xa02ab5000,0xa02ab5000,0)

@@ -178,18 +178,23 @@ if '--staged-only' not in sys.argv:
  for i in range(160):assert e.api()==1;e.pcm();e.finish()
  assert e.field('used')==64 and e.field('reserved')>0
  passed('native_callback_registration_reuse_after_64_requests',requests=160)
- # C15 and other Cxx: native loop prefix, stop then one finite remainder.
- for mode,caller,kind,prefix,budget in [('C15',0x40e31514,0,9600,66),('C30_C60_C120',0x40e314a8,6,7680,0)]:
+ # C15 and other Cxx: native loop prefix, sequence end then one finite remainder.
+ # The loop-burst kinds are one per shutter-sound type A-E: 6 plus the
+ # terminal-segment kinds 13/17/21/25 that the native dispatcher gates with
+ # mask 0x2222040 (0x40F9CEAC).
+ for mode,caller,kind,prefix,budget in [('C15',0x40e31514,0,9600,66),('C30_C60_C120',0x40e314a8,6,7680,0),
+   ('CH_typeA',0x40e314a8,6,7680,0),('CH_typeB',0x40e314a8,13,7680,0),('CH_typeC',0x40e314a8,17,7680,0),
+   ('CH_typeD',0x40e314a8,21,7680,0),('CH_typeE',0x40e314a8,25,7680,0)]:
   f=Lab();f.choose_setup(288000);f.call('m2_composite');assert f.api(kind,0,caller,budget)==1;f.pcm()
   assert f.pcm_requests[-1][0:3]==[f.pointer('pcm'),prefix,1]
-  f.call('m2_cxx_stop');assert f.call('m2_flags',2)==1 and f.native_stops==1
+  f.call('m2_seq_end');assert f.call('m2_flags',2)==1 and f.native_stops==1
   f.notice(0x04102004);f.notice(0x04102005);assert f.tail_requests==1 and f.field('cxx_tail_pending')==1
   f.call('m2_notice_retired');assert f.api(0,0)==1;f.pcm()
   assert f.pcm_requests[-1][0:3]==[f.pointer('pcm')+prefix,(288000-prefix)//2,2]
   f.finish();assert f.field('cxx_enabled')==0 and f.tail_requests==1
   passed(mode+'_loop_stop_and_single_full_remainder')
  # Short clips loop whole padded content and emit no tail.
- f=Lab();f.choose_setup(192);f.call('m2_composite');f.api(6,0);f.pcm();assert f.pcm_requests[-1][1:3]==[192,1];f.call('m2_cxx_stop');f.notice(0x04102004);f.notice(0x04102005);assert f.tail_requests==0
+ f=Lab();f.choose_setup(192);f.call('m2_composite');f.api(6,0);f.pcm();assert f.pcm_requests[-1][1:3]==[192,1];f.call('m2_seq_end');f.notice(0x04102004);f.notice(0x04102005);assert f.tail_requests==0
  passed('short_Cxx_clip_no_artificial_40ms_padding_or_tail')
  # Upper native API failure and allocation/read/save failures remain bounded.
  f=Lab();f.choose_setup();f.fail_api=True;assert f.api()==0;assert f.field('active')==0 and f.field('api_failures')==1
